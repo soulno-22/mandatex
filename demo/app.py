@@ -12,7 +12,7 @@ customer_prompt = st.sidebar.text_input("Prompt", "Pay ₹3,000 to BESCOM, don't
 
 if st.sidebar.button("Lock Intent"):
     try:
-        res = requests.post("http://127.0.0.1:8000/parse_intent", json={"prompt": customer_prompt}).json()
+        res = requests.post("https://mandatex-api.onrender.com//parse_intent", json={"prompt": customer_prompt}).json()
         st.sidebar.success("Intent Cryptographically Locked!")
         st.sidebar.json(res)
         st.session_state['locked_intent'] = res
@@ -39,7 +39,7 @@ with col1:
             "telemetry": {"mean_inter_event_ms": 2500, "std_inter_event_ms": 1500, "backspace_rate": 0.15, "pointer_entropy": 3.5}
         }
         try:
-            res = requests.post("http://127.0.0.1:8000/score", json=payload).json()
+            res = requests.post("https://mandatex-api.onrender.com//score", json=payload).json()
             st.success(f"**Action: {res['action']}**")
             st.write(f"Actor Class: `{res.get('actor_class', 'N/A')}`")
             st.write("Mandate Passed:", res['mandate_passed'])
@@ -63,7 +63,7 @@ with col2:
             "telemetry": {"mean_inter_event_ms": 2500, "std_inter_event_ms": 1500, "backspace_rate": 0.0, "pointer_entropy": 0.1}
         }
         try:
-            res = requests.post("http://127.0.0.1:8000/score", json=payload).json()
+            res = requests.post("https://mandatex-api.onrender.com//score", json=payload).json()
             st.error(f"**Action: {res['action']}**")
             st.write(f"Actor Class: `{res.get('actor_class', 'N/A')}`")
             st.write("Mandate Passed:", res['mandate_passed'])
@@ -87,7 +87,7 @@ with col3:
             "telemetry": {"mean_inter_event_ms": 2500, "std_inter_event_ms": 1500, "backspace_rate": 0.0, "pointer_entropy": 0.1}
         }
         try:
-            res = requests.post("http://127.0.0.1:8000/score", json=payload).json()
+            res = requests.post("https://mandatex-api.onrender.com//score", json=payload).json()
             st.error(f"**Action: {res['action']}**")
             st.write(f"Actor Class: `{res.get('actor_class', 'N/A')}`")
             st.write("Mandate Passed:", res['mandate_passed'])
